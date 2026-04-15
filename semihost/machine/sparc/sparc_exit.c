@@ -38,13 +38,14 @@
 #include <unistd.h>
 #include "sparc-semihost.h"
 
-_Noreturn void
+__noreturn void
 _exit(int code)
 {
-        char buf[15];
-        int n;
-        /* Can't use printf because stdout has already been cleaned up */
-        n = snprintf(buf, sizeof(buf), "%cexit %d\n", 0xe9, code);
-        write(1, buf, n);
-	while(1);
+    char buf[15];
+    int  n;
+    /* Can't use printf because stdout has already been cleaned up */
+    n = snprintf(buf, sizeof(buf), "%cexit %d\n", 0xe9, code);
+    write(1, buf, n);
+    while (1)
+        ;
 }

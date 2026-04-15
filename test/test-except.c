@@ -49,7 +49,7 @@ main(void)
 #ifdef __thumb__
     __asm__(".inst.n 0xde00");
 #else
-    __asm__(".word 0xe7f000f0");
+    __asm__(".inst 0xe7f000f0");
 #endif
 
 #elif defined(__riscv)
@@ -57,6 +57,23 @@ main(void)
     __asm__(".word 0x00000000");
 
 #elif defined(__aarch64__)
+
+    __asm__(".word 0x00000000");
+
+#elif defined(__RX__)
+
+    __asm__(".word 0xffffffff");
+
+#elif defined(__x86_64__) || defined(__i386__)
+
+    __asm__("ud2");
+
+#elif defined(__m68k__)
+
+    /* 0x4afc is reserved for customer use to take an illegal instruction trap */
+    __asm__(".word 0x4afc");
+
+#elif defined(__loongarch__)
 
     __asm__(".word 0x00000000");
 
@@ -73,5 +90,4 @@ main(void)
     printf("ERROR: invalid instruction worked\n");
     return 0;
 #endif
-
 }

@@ -21,7 +21,7 @@ picolibc:
     * ARM 32-bit, almost all targets (qemu)
     * ARM 64-bit
 
- 3. Use glibc test suite for RISC-V and ARM 32-bit:
+ 3. Use glibc test suite for RISC-V and ARM:
 
 	$ ./scripts/test-picolibc
 
@@ -44,7 +44,7 @@ picolibc:
 
  6. Add release notes to README.md
  
- 7. Update meson.build and CMakeLists.txt with new version number
+ 7. Update meson.build, CMakeLists.txt and README.md with new version number
 
  8. Commit release notes and meson.build
 
@@ -59,7 +59,7 @@ picolibc:
 
  10. Tag release
 
-	$ git tag -m'Version <version>' <version> main
+	$ git tag -s -m'Version <version>' <version> main
 
  11. Use arm configuration to build bits for the Arm embedded toolkit:
 
@@ -124,7 +124,7 @@ how to build debian packages:
 
  10. Tag release
 
-	$ git tag -m'debian: Version <version>-1' <version>-1 debian
+	$ git tag -s -m'debian: Version <version>-1' <version>-1 debian
 
  11. Push tags and branches to salsa
 

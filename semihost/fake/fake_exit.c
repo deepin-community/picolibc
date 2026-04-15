@@ -37,10 +37,9 @@
 #include <stdlib.h>
 #include <unistd.h>
 
-_Noreturn void
+__noreturn void
 _exit(int code)
 {
-        (void) code;
-	while(1) {
-        }
+    (void)code;
+    while (1) { }
 }

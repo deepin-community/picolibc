@@ -1,3 +1,43 @@
+picolibc (1.8.11-2) unstable; urgency=medium
+
+  * Cherry-pick patch to make flash section read-only
+
+ -- keithp <keithp@keithp.com>  Fri, 13 Feb 2026 17:40:14 -0800
+
+picolibc (1.8.11-1) unstable; urgency=medium
+
+  * New upstream
+
+  * Build only 'release' versions, expect toolchains to provide
+    -Os/-O2 multilib if desired.
+
+  * Install as default C library now
+
+  * Build for aarch64-none-elf instead of aarch64-linux-gnu.
+
+ -- Keith Packard <keithp@keithp.com>  Mon, 12 Jan 2026 11:35:22 -0800
+
+picolibc (1.8.10-3) unstable; urgency=medium
+
+  * Support cross builds.
+
+ -- Keith Packard <keithp@keithp.com>  Mon, 01 Sep 2025 20:10:53 -0500
+
+picolibc (1.8.10-2) unstable; urgency=medium
+
+  * Add qemu version 10 patch for riscv. Closes: #1104372.
+
+ -- Keith Packard <keithp@keithp.com>  Tue, 29 Apr 2025 21:40:39 -0700
+
+picolibc (1.8.10-1) unstable; urgency=medium
+
+  * New upstream
+
+  * Skip aarch64 and riscv64 tests on hosts without relevant qemu.
+    Closes: #1103122.
+
+ -- Keith Packard <keithp@keithp.com>  Mon, 14 Apr 2025 09:51:41 -0700
+
 picolibc (1.8.9-2) unstable; urgency=medium
 
   * Make sure aarch64 runs tests under qemu

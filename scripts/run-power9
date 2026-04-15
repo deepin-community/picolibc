@@ -42,6 +42,31 @@ qemu="qemu-system-ppc64"
 elf="$1"
 shift
 
+done=0
+while [ $# -gt 0 -a $done -eq 0 ]; do
+  case "$1" in
+    --stdin)
+      if [ $# -lt 2 ]; then
+        echo "Error: --stdin requires a quoted string"
+        exit 1
+      fi
+      stdin="$2"
+      shift 2
+      ;;
+    --args)
+      if [ $# -lt 2 ]; then
+        echo "Error: --args requires a quoted string"
+        exit 1
+      fi
+      args="$2"
+      shift 2
+      ;;
+    *)
+      done=1
+      ;;
+  esac
+done
+
 base=`basename "$elf" .elf`
 one_elf=`mktemp --suffix=.elf "$base".XXX`
 one_bin=`mktemp --suffix=.bin "$base".XXX`
@@ -53,7 +78,7 @@ objcopy=powerpc64-linux-gnu-objcopy
 
 $objcopy "$elf" -Obinary $one_bin 2>/dev/null
 
-$objcopy --update-section .init="$one_bin" --remove-section=.text --remove-section=.sfpr --remove-section=.toc --remove-section=.data "$elf" "$one_elf" 2>/dev/null
+$objcopy --update-section .init="$one_bin" --remove-section=.text --remove-section=.sfpr --remove-section=.toc --remove-section=.data --remove-section=.tdata "$elf" "$one_elf" 2>/dev/null
 
 mon=none
 
@@ -67,4 +92,4 @@ mon=none
 	-chardev stdio,id=s1 \
 	-machine powernv9,accel=tcg \
 	-kernel "$one_elf" \
-	-nographic "$@" < /dev/null
+	-nographic
